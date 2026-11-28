@@ -1,56 +1,29 @@
-# Folio public website
+﻿# Folio public website
 
-Static information site for the Folio Android app. It contains the home page, privacy policy, Terms of Use, support guide, data-deletion instructions, security overview and site update log. It uses local HTML, CSS and JavaScript only; there are no analytics scripts, cookies, external fonts or contact-form services.
+Static public information and legal pages for the Folio Android application. The source uses HTML, CSS and a small progressive-enhancement script. It has no analytics, advertising, cookies, external font service or third-party contact form.
 
-## Preview locally
+## Preview and build
 
-Open `index.html` in a browser, or run a small static server from this directory:
+Run `node scripts/build-site.mjs` to create the deployment-ready `dist/` directory. Configuration is centralized in `site-config.json`: production URL, public support email and developer name. Generated pages receive canonical/social metadata, consistent navigation, a sitemap and a robots file. `dist/` is build output and is not committed.
 
-```powershell
-py -m http.server 8000
-```
+For a local preview, run `py -m http.server 8000` from this directory and open `http://localhost:8000`.
 
-Then open `http://localhost:8000`.
+## Vercel
 
-## Publish with GitHub Pages
+The repository is configured for a static Vercel deployment. Import the repository, keep the Framework Preset as Other, and use the checked-in build command and `dist` output directory. The configured public URL is `https://folio-public-site.vercel.app/`. After pushing, confirm the Vercel deployment is Ready and check the root, legal pages, About, licenses, sitemap, and security response headers.
 
-1. Create a **public** GitHub repository named `folio-website` under the Folio developer account.
-2. Put the contents of this directory at the repository root, commit them to `main`, and push.
-3. In repository **Settings → Pages**, choose **GitHub Actions** as the build and deployment source.
-4. Wait for the `Deploy Folio website to GitHub Pages` workflow to finish. The project site URL will be `https://mdwasiullah.github.io/Folio/`.
-5. Check the home page, privacy page and every footer link over HTTPS. Add that public home page and policy URL to Google OAuth branding only after the published links work.
+## GitHub Pages
 
-## Publish with Vercel
+The workflow builds the same source and publishes `dist/` to `https://mdwasiullah.github.io/Folio/`. GitHub Pages must be enabled once in repository settings:
 
-1. Import the `folio-website` GitHub repository into the Vercel account.
-2. Keep this as a static deployment: no framework, build command or install command is required; use the repository root as the output directory.
-3. Deploy and verify `/`, `/privacy/`, `/terms/`, `/support/`, `/security/` and `/data-deletion/` over HTTPS.
-4. Check Vercel's current plan terms before deployment. Vercel's Hobby plan is limited to personal, non-commercial use; choose an eligible plan if Folio's distribution or use is commercial.
+1. Open **MDWASIULLAH/Folio → Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Save, then open **Actions → Deploy Folio website to GitHub Pages** and rerun the latest workflow if it did not start automatically.
 
-GitHub Pages and Vercel default hostnames can serve the site publicly, but a shared `github.io` or `vercel.app` hostname is not a domain owned by the developer. Google OAuth brand verification may require a verified custom domain. Do not describe OAuth branding as approved until Google confirms it.
+The initial workflow failed because Pages was not enabled/configured for Actions. The workflow cannot change this repository setting using the default `GITHUB_TOKEN`; do not add a personal token to the repository. Relative site links are preserved so the Pages project subdirectory works. Canonical URLs intentionally point at the configured Vercel production URL.
 
-The included workflow deploys this repository root. It intentionally does not contain the Android app or APK.
+## Accuracy and release review
 
-## Before publishing
+The website describes behavior inspected in the Android source, but source inspection is not a substitute for checking the exact signed release APK and observed network behavior. Re-check account, scanner, backup, Private Folder, permissions and SDK behavior after meaningful app changes. The license page lists direct Gradle declarations and available notices; it does not claim a complete transitive-license inventory. Review legal wording with a qualified lawyer for each distribution market. This site does not certify legal compliance or Google OAuth verification.
 
-- Confirm the developer/support contact path. The current pages link to the developer's public GitHub profile; a dedicated privacy/support email is preferable for privacy requests and Google OAuth branding.
-- Review the privacy policy against the exact release build, merged manifest, dependency tree and observed network traffic.
-- Confirm that the current account, scanner, backup, vault and permission behavior still matches the text.
-- Add genuine Folio screenshots only after removing names, email addresses, real file names, notifications and other personal content.
-- Have the privacy notice reviewed for the locations and audiences where Folio will be distributed. This site does not certify legal compliance.
-
-## Site structure
-
-```text
-index.html
-privacy/index.html
-terms/index.html
-support/index.html
-data-deletion/index.html
-security/index.html
-updates/index.html
-assets/site.css
-assets/site.js
-.github/workflows/pages.yml
-vercel.json
-```
+Do not publish real user screenshots, names, email addresses, file names, PINs, tokens, private documents, signing keys or keystores. The GitHub Pages and Vercel hostnames are provider-owned shared hostnames; they are not custom domains owned by the developer.
