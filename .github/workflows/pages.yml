@@ -1,4 +1,4 @@
-﻿name: Deploy Folio website to GitHub Pages
+name: Deploy Folio website to GitHub Pages
 
 on:
   push:

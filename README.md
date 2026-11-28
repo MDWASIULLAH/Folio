@@ -1,4 +1,4 @@
-﻿# Folio public website
+# Folio public website
 
 Static public information and legal pages for the Folio Android application. The source uses HTML, CSS and a small progressive-enhancement script. It has no analytics, advertising, cookies, external font service or third-party contact form.
 

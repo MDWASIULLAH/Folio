@@ -1,4 +1,4 @@
-﻿{
+{
   "framework": null,
   "buildCommand": "node scripts/build-site.mjs",
   "outputDirectory": "dist",
