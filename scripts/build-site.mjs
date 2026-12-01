@@ -51,9 +51,9 @@ for (const [relative, title, description] of routes) {
       <nav aria-label="Privacy and legal"><h2>Privacy &amp; legal</h2><a href="${prefix}privacy/">Privacy policy</a><a href="${prefix}terms/">Terms of Use</a><a href="${prefix}security/">Security</a><a href="${prefix}data-deletion/">Delete your data</a><a href="${prefix}licenses/">Licenses</a></nav>
     </div>
     <div class="wrap folio-footer-bottom">
-      <span>? 2026 Folio ? Independent Android app</span>
+      <span>&copy; 2026 Folio. All rights reserved.</span>
       <a href="mailto:${config.supportEmail}">Email support</a>
-      <a href="https://github.com/MDWASIULLAH">Developer profile ?</a>
+      <a href="https://github.com/MDWASIULLAH">Developer profile &nearr;</a>
     </div>
   </footer>`;
   html = html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/i, () => footer);
