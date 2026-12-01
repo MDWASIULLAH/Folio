@@ -1,5 +1,18 @@
 {
   "siteUrl": "https://folio-public-site.vercel.app/",
   "supportEmail": "mdwasiullah445@gmail.com",
-  "developer": "MDWASIULLAH"
+  "developer": "MDWASIULLAH",
+  "contributions": {
+    "enabled": false,
+    "providerApproved": false,
+    "developerApproved": false,
+    "hostingConfirmed": false,
+    "internationalEnabled": false,
+    "hostedUrl": "",
+    "approvedHostname": "",
+    "statementName": "",
+    "termsVersion": "1.0",
+    "refundVersion": "1.0",
+    "privacyVersion": "1.0"
+  }
 }

@@ -25,3 +25,16 @@
     });
   }
 })();
+
+const contributionCheckout = document.querySelector('[data-contribution-checkout]');
+if (contributionCheckout) {
+  const consent = contributionCheckout.querySelector('input');
+  const proceed = contributionCheckout.querySelector('button');
+  const reset = () => { consent.checked = false; proceed.disabled = true; };
+  reset();
+  window.addEventListener('pageshow', reset);
+  consent.addEventListener('change', () => { proceed.disabled = !consent.checked; });
+  proceed.addEventListener('click', () => {
+    if (consent.checked) location.assign(contributionCheckout.dataset.url);
+  });
+}

@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,15 +17,49 @@ const routes = [
   ['data-deletion/index.html', 'Manage or delete data — Folio', 'How to manage Folio profile information and remove local app data and files.'],
   ['licenses/index.html', 'Third-party licenses — Folio', 'Third-party libraries and license notices identified in the Folio Android project.'],
   ['updates/index.html', 'Updates — Folio', 'Changes to Folio public information and policy pages.'],
+  ['contribute/index.html', 'Support the Developer — Folio', 'Voluntarily support the independent developer behind Folio. Contributions are optional, unrestricted and do not unlock additional features or services.'],
+  ['contribution-terms/index.html', 'Payment and Contribution Terms — Folio', 'Terms for voluntary, unrestricted developer support.'],
+  ['refund/index.html', 'Refund and Cancellation Policy — Folio', 'How cancellation, duplicate payments, disputes and applicable refund exceptions work.'],
+  ['delivery/index.html', 'Digital Delivery and Shipping Policy — Folio', 'Voluntary developer contributions carry no delivery or digital entitlement.'],
   ['404.html', 'Page not found — Folio', 'The requested Folio information page could not be found.']
 ];
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const name of await readdir(root, { withFileTypes: true })) {
-  if (['dist', '.git', 'node_modules'].includes(name.name)) continue;
-  await cp(path.join(root, name.name), path.join(out, name.name), { recursive: true });
+const publicFiles = [
+  '.nojekyll', 'google442c746992364736.html',
+  'assets/favicon.svg', 'assets/folio-library.webp', 'assets/site.css', 'assets/site.js',
+  'assets/licenses/BouncyCastle-LICENSE.txt', 'assets/licenses/PdfBox-Android-LICENSE.txt',
+  'assets/licenses/PdfBox-Android-NOTICE.txt', ...routes.map(([file]) => file)
+];
+for (const file of publicFiles) {
+  await mkdir(path.dirname(path.join(out, file)), { recursive: true });
+  await cp(path.join(root, file), path.join(out, file));
 }
+
+const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[ch]);
+
+function approvedCheckout(settings) {
+  if (!settings || settings.enabled !== true || settings.providerApproved !== true ||
+      settings.developerApproved !== true || settings.hostingConfirmed !== true ||
+      settings.internationalEnabled !== false || typeof settings.hostedUrl !== 'string' ||
+      typeof settings.statementName !== 'string' || !settings.statementName.trim()) return null;
+  try {
+    const url = new URL(settings.hostedUrl);
+    const hosts = new Set(['pages.razorpay.com', 'rzp.io']);
+    if (!hosts.has(url.hostname) || url.hostname !== settings.approvedHostname ||
+        url.protocol !== 'https:' || url.username || url.password || url.port ||
+        !/^\/[a-zA-Z0-9/_-]+$/.test(url.pathname) || url.search || url.hash) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+const checkout = approvedCheckout(config.contributions);
+if (config.contributions?.enabled && !checkout) console.warn('Contribution checkout disabled: approval or destination checks failed.');
 
 for (const [relative, title, description] of routes) {
   const file = path.join(out, relative);
@@ -39,7 +73,16 @@ for (const [relative, title, description] of routes) {
   html = html.replace(/<meta name="description"[^>]*>/, '').replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`).replace('</head>', `${metadata}\n</head>`);
   html = html.replaceAll('{{SITE_URL}}', config.siteUrl).replaceAll('{{SUPPORT_EMAIL}}', config.supportEmail);
   html = html.replace('<button class="menu-toggle"', '<button type="button" class="menu-toggle"');
-  const primaryNav = `<nav id="primary-nav" class="nav" aria-label="Main navigation"><a href="${prefix}#features">Features</a><a href="${prefix}about/">About</a><a href="${prefix}support/">Support</a><a class="nav-cta" href="${prefix}privacy/">Privacy</a></nav>`;
+  if (relative === 'contribute/index.html' && checkout) {
+    const payment = `<p>Merchant statement name: <strong>${escapeHtml(config.contributions.statementName)}</strong></p>
+    <p>Continue to the approved Razorpay page to enter or review the final INR amount and authorize a one-time contribution.</p>
+    <div data-contribution-checkout data-url="${escapeHtml(checkout)}">
+      <label><input type="checkbox" autocomplete="off"> I understand this is unrestricted voluntary support with no purchase or benefits. Successful contributions are generally non-refundable, subject to applicable exceptions.</label>
+      <div class="hero-actions"><button type="button" class="button primary" disabled>Continue to Razorpay</button><a class="button secondary" href="../">Cancel</a></div>
+    </div>`;
+    html = html.replace(/<!-- contribution-checkout:start -->[\s\S]*?<!-- contribution-checkout:end -->/, () => payment);
+  }
+  const primaryNav = `<nav id="primary-nav" class="nav" aria-label="Main navigation"><a href="${prefix}#features">Features</a><a href="${prefix}about/">About</a><a href="${prefix}support/">Support</a><a href="${prefix}privacy/">Privacy</a><a class="nav-cta" href="${prefix}contribute/">Support the Developer</a></nav>`;
   html = html.replace(/<nav id="primary-nav"[^>]*>[\s\S]*?<\/nav>/, primaryNav);
   const footer = `<footer class="footer folio-footer">
     <div class="wrap folio-footer-grid">
@@ -49,6 +92,7 @@ for (const [relative, title, description] of routes) {
       </div>
       <nav aria-label="Explore Folio"><h2>Explore</h2><a href="${prefix}#features">Features</a><a href="${prefix}about/">About</a><a href="${prefix}updates/">Updates</a><a href="${prefix}support/">Support</a></nav>
       <nav aria-label="Privacy and legal"><h2>Privacy &amp; legal</h2><a href="${prefix}privacy/">Privacy policy</a><a href="${prefix}terms/">Terms of Use</a><a href="${prefix}security/">Security</a><a href="${prefix}data-deletion/">Delete your data</a><a href="${prefix}licenses/">Licenses</a></nav>
+      <nav aria-label="Developer support"><h2>Developer support</h2><a href="${prefix}contribute/">Support the Developer</a><a href="${prefix}contribution-terms/">Contribution Terms</a><a href="${prefix}refund/">Refund and Cancellation</a><a href="${prefix}delivery/">Digital Delivery</a><a href="${prefix}support/#payment-support">Payment Support</a></nav>
     </div>
     <div class="wrap folio-footer-bottom">
       <span>&copy; 2026 Folio. All rights reserved.</span>

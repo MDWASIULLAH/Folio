@@ -35,3 +35,11 @@
 .folio-footer-bottom{border-top:1px solid #ffffff29;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;color:#c7bfd4;font-size:13px}
 .folio-footer-bottom span{margin-right:auto}
 @media(max-width:600px){.folio-footer{padding-top:32px}.folio-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.folio-footer-brand{grid-column:1/-1}.folio-footer-bottom span{flex-basis:100%}}
+
+.contribution-card{min-height:0;margin-bottom:32px;background:var(--lilac)}
+.contribution-card label{display:block;line-height:1.55}
+.contribution-card button:disabled{opacity:.65;cursor:default;transform:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(min-width:850px){.folio-footer-grid{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+@media(max-width:849px){.folio-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.contribution-card .button{transition:none}}
