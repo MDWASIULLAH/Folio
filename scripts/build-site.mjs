@@ -41,8 +41,22 @@ for (const [relative, title, description] of routes) {
   html = html.replace('<button class="menu-toggle"', '<button type="button" class="menu-toggle"');
   const primaryNav = `<nav id="primary-nav" class="nav" aria-label="Main navigation"><a href="${prefix}#features">Features</a><a href="${prefix}about/">About</a><a href="${prefix}support/">Support</a><a class="nav-cta" href="${prefix}privacy/">Privacy</a></nav>`;
   html = html.replace(/<nav id="primary-nav"[^>]*>[\s\S]*?<\/nav>/, primaryNav);
-  const footerLinks = `<nav class="footer-links footer-all-links" aria-label="Footer navigation"><a href="${prefix}">Home</a><a href="${prefix}#features">Features</a><a href="${prefix}about/">About</a><a href="${prefix}support/">Support</a><a href="${prefix}privacy/">Privacy</a><a href="${prefix}terms/">Terms</a><a href="${prefix}security/">Security</a><a href="${prefix}data-deletion/">Data deletion</a><a href="${prefix}licenses/">Licenses</a><a href="${prefix}updates/">Updates</a><a href="mailto:${config.supportEmail}">${config.supportEmail}</a></nav>`;
-  html = html.replace('</footer>', `${footerLinks}</footer>`);
+  const footer = `<footer class="footer folio-footer">
+    <div class="wrap folio-footer-grid">
+      <div class="folio-footer-brand">
+        <a class="brand" href="${prefix}"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span>Folio</a>
+        <p>A local-first workspace for your Android files.</p>
+      </div>
+      <nav aria-label="Explore Folio"><h2>Explore</h2><a href="${prefix}#features">Features</a><a href="${prefix}about/">About</a><a href="${prefix}updates/">Updates</a><a href="${prefix}support/">Support</a></nav>
+      <nav aria-label="Privacy and legal"><h2>Privacy &amp; legal</h2><a href="${prefix}privacy/">Privacy policy</a><a href="${prefix}terms/">Terms of Use</a><a href="${prefix}security/">Security</a><a href="${prefix}data-deletion/">Delete your data</a><a href="${prefix}licenses/">Licenses</a></nav>
+    </div>
+    <div class="wrap folio-footer-bottom">
+      <span>? 2026 Folio ? Independent Android app</span>
+      <a href="mailto:${config.supportEmail}">Email support</a>
+      <a href="https://github.com/MDWASIULLAH">Developer profile ?</a>
+    </div>
+  </footer>`;
+  html = html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/i, () => footer);
   if (html.includes('{{')) throw new Error(`Unresolved template value in ${relative}`);
   html = html.replace(/[\t ]+$/gm, '');
   await writeFile(file, html, 'utf8');

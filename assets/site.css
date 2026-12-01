@@ -24,3 +24,14 @@
 .app-preview-screen{position:relative;z-index:1;display:block;width:min(62%,274px);height:auto;border:5px solid #332d41;border-radius:26px;background:var(--white);box-shadow:0 22px 55px #332d4133}
 .app-preview figcaption{position:relative;color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:560px){.hero-art.app-preview{padding:18px 0 24px}.app-preview-screen{width:min(76%,248px)}}
+
+.folio-footer{padding:48px 0 24px}
+.folio-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;padding-bottom:32px}
+.folio-footer-brand p{max-width:25ch;color:#c7bfd4;font-size:14px;margin:12px 0 0}
+.folio-footer nav{display:grid;align-content:start;justify-items:start;gap:6px}
+.folio-footer nav h2{font-size:14px;margin:0 0 6px}
+.folio-footer nav a,.folio-footer-bottom a{font-size:14px;color:#ddd5e8;text-decoration:none}
+.folio-footer a:hover,.folio-footer a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.folio-footer-bottom{border-top:1px solid #ffffff29;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;color:#c7bfd4;font-size:13px}
+.folio-footer-bottom span{margin-right:auto}
+@media(max-width:600px){.folio-footer{padding-top:32px}.folio-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.folio-footer-brand{grid-column:1/-1}.folio-footer-bottom span{flex-basis:100%}}
